@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELECTROLAB — Solid State Electro-Surgical Units</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* --- THEME VARIABLES --- */
+:root {
+  /* Light Mode (Base) */
+  --green-deep: #1B5E3B;
+  --green-mid: #2E7D52;
+  --green-bright: #3DAA6E;
+  --green-light: #A8D5B8;
+  --green-pale: #E8F5EE;
+  --green-glow: rgba(61,170,110,0.12);
+  
+  --bg-main: #F7F8F4;
+  --bg-card: #FFFFFF;
+  --bg-nav: rgba(247,248,244,0.85);
+  --bg-footer: #0a1f12;
+  
+  --text-dark: #111C17;
+  --text-mid: #3A4D41;
+  --text-muted: #7A9182;
+  --text-footer: rgba(255,255,255,0.7);
+  
+  --border: #D4E6DA;
+  --shadow-sm: 0 4px 16px rgba(27,94,59,0.04);
+  --shadow: 0 4px 24px rgba(27,94,59,0.08);
+  --shadow-lg: 0 12px 32px rgba(27,94,59,0.12);
+  
+  --radius: 20px;
+  --radius-sm: 12px;
+  --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="dark"] {
+  /* Dark Mode Overrides */
+  --green-deep: #3DAA6E; /* Brighter for dark background */
+  --green-mid: #4CB87F;
+  --green-bright: #68D39A;
+  --green-pale: #13241A;
+  --green-glow: rgba(61,170,110,0.15);
+  
+  --bg-main: #0B120E;
+  --bg-card: #111C17;
+  --bg-nav: rgba(11,18,14,0.85);
+  
+  --text-dark: #F7F8F4;
+  --text-mid: #A8D5B8;
+  --text-muted: #6B8E78;
+  
+  --border: #1E3326;
+  --shadow-sm: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+}
+
+/* --- GLOBAL STYLES --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+  font-family: 'DM Sans', sans-serif; 
+  background: var(--bg-main); 
+  color: var(--text-dark); 
+  overflow-x: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+html { scroll-behavior: smooth; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* --- TYPOGRAPHY & BUTTONS --- */
+h1, h2, h3, .brand-font { font-family: 'Fraunces', serif; }
+.btn-primary { 
+  background: var(--green-deep); 
+  color: #fff !important; 
+  padding: 14px 28px; 
+  border-radius: 50px; 
+  font-weight: 600; 
+  text-decoration: none; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 8px; 
+  transition: var(--transition); 
+  border: 2px solid transparent; 
+  cursor: pointer;
+}
+.btn-primary:hover { 
+  background: var(--green-mid); 
+  transform: translateY(-3px); 
+  box-shadow: var(--shadow-lg); 
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--green-deep);
+  color: var(--green-deep) !important;
+}
+.btn-outline:hover {
+  background: var(--green-deep);
+  color: #fff !important;
+}
+
+/* --- NAVIGATION --- */
+nav { 
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; 
+  display: flex; align-items: center; justify-content: space-between; 
+  padding: 0 5%; height: 72px; 
+  background: var(--bg-nav); 
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border); 
+  transition: all var(--transition);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon { min-width: 36px; width: 36px; height: 36px; background: var(--green-deep); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.nav-logo-text { font-size: 1.25rem; font-weight: 700; color: var(--green-deep); letter-spacing: -0.02em; }
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav-links a { 
+  text-decoration: none; color: var(--text-mid); font-size: 0.95rem; 
+  font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: var(--transition); 
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--green-deep); background: var(--green-glow); }
+.nav-cta { background: var(--green-deep); color: #fff !important; padding: 10px 22px !important; border-radius: 50px !important; }
+.nav-cta:hover { background: var(--green-mid) !important; transform: translateY(-2px); box-shadow: var(--shadow); }
+
+/* Theme Toggle */
+.theme-toggle {
+  background: transparent; border: none; cursor: pointer; padding: 8px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: var(--text-mid); transition: var(--transition); margin-left: 10px;
+}
+.theme-toggle:hover { background: var(--green-glow); color: var(--green-deep); }
+.theme-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Mobile Menu Toggle */
+.mobile-menu-btn { display: none; background: none; border: none; color: var(--text-dark); font-size: 1.5rem; cursor: pointer; }
+
+/* --- PAGE CONTAINER --- */
+.page-view { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; min-height: 80vh; padding-top: 72px; }
+.page-view.active { display: block; opacity: 1; }
+
+/* --- REUSABLE LAYOUTS --- */
+.page-header { padding: 100px 5% 60px; text-align: center; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+.page-title { font-size: clamp(2rem, 5vw, 3rem); color: var(--text-dark); margin-bottom: 16px; line-height: 1.2; }
+.page-desc { color: var(--text-mid); font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 80px 5%; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+/* --- HOME VIEW --- */
+#home .hero-inner { min-height: calc(100vh - 72px); padding: 60px 5%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--green-pale); border: 1px solid var(--border); color: var(--green-deep); font-size: 0.8rem; font-weight: 600; padding: 8px 16px; border-radius: 50px; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.5px; }
+.hero-title { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; line-height: 1.1; color: var(--text-dark); margin-bottom: 24px; }
+.hero-title em { font-style: italic; color: var(--green-mid); }
+.hero-desc { font-size: 1.1rem; color: var(--text-mid); line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+.hero-visual img { width: 100%; border-radius: 28px; box-shadow: var(--shadow-lg); object-fit: cover; }
+.home-about-section { background: var(--bg-card); }
+.feature-list { list-style: none; margin-top: 20px; }
+.feature-list li { margin-bottom: 16px; font-weight: 500; display: flex; align-items: center; gap: 12px; color: var(--text-dark); line-height: 1.4; }
+.feature-list li::before { content: '✓'; display: inline-flex; justify-content: center; align-items: center; min-width: 24px; width: 24px; height: 24px; background: var(--green-glow); color: var(--green-deep); border-radius: 50%; font-size: 0.8rem; font-weight: bold; }
+
+/* --- PRODUCTS VIEW --- */
+.products-grid { padding: 80px 5%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.product-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; }
+.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--green-mid); }
+.product-img { height: 260px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.product-card:hover .product-img img { transform: scale(1.05); }
+.product-body { padding: 30px; flex: 1; display: flex; flex-direction: column; }
+.product-body h3 { font-size: 1.6rem; margin-bottom: 12px; color: var(--text-dark); }
+.product-body p { color: var(--text-mid); margin-bottom: 24px; line-height: 1.6; }
+.specs-preview { margin-bottom: 30px; background: var(--bg-main); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.specs-preview div { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; color: var(--text-mid); }
+.specs-preview div:last-child { border: none; margin: 0; padding: 0; }
+.specs-preview span { font-weight: 600; color: var(--green-deep); }
+
+/* --- SPECIFICATIONS VIEW --- */
+.spec-wrapper { max-width: 1000px; margin: 60px auto; padding: 0 5%; }
+.spec-section { background: var(--bg-card); border-radius: var(--radius); padding: 40px; margin-bottom: 40px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden; }
+.spec-section h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--green-deep); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+.spec-section h3 { font-size: 1.1rem; color: var(--text-dark); margin: 24px 0 12px; }
+
+/* Responsive Table Styling */
+.table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 20px; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 500px; }
+th, td { padding: 16px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--green-pale); color: var(--green-deep); font-weight: 600; width: 40%; }
+td { color: var(--text-mid); }
+tr:last-child td, tr:last-child th { border-bottom: none; }
+
+/* --- ABOUT VIEW --- */
+.about-grid { max-width: 1200px; margin: 80px auto; padding: 0 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-text h2 { font-size: clamp(1.8rem, 5vw, 2.2rem); margin-bottom: 24px; color: var(--green-deep); line-height: 1.2; }
+.about-text p { font-size: 1.1rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 20px; }
+.about-image img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.stats-bar { background: var(--green-deep); color: #fff; padding: 60px 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; text-align: center; }
+.stat { flex: 1 1 150px; }
+.stat h3 { font-size: 3rem; color: var(--green-pale); margin-bottom: 8px; }
+.stat p { font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.9; }
+
+/* --- CONTACT VIEW --- */
+.contact-layout { padding: 80px 5%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
+.contact-info h2 { font-size: clamp(2rem, 5vw, 2.5rem); margin-bottom: 20px; color: var(--text-dark); }
+.contact-info > p { color: var(--text-mid); line-height: 1.6; margin-bottom: 40px; }
+.info-block { margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-start; }
+.info-icon { background: var(--green-pale); color: var(--green-deep); padding: 12px; border-radius: 12px; display: flex; flex-shrink: 0; }
+.info-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; }
+.info-content h4 { font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 6px; font-family: 'DM Sans', sans-serif;}
+.info-content p { color: var(--text-dark); font-weight: 500; margin: 0; line-height: 1.5; word-break: break-word;}
+
+.form-card { background: var(--bg-card); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1 / -1; margin-bottom: 24px; }
+label { font-size: 0.9rem; font-weight: 600; color: var(--text-mid); }
+input, textarea { width: 100%; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 1rem; background: var(--bg-main); color: var(--text-dark); transition: var(--transition); }
+input:focus, textarea:focus { outline: none; border-color: var(--green-mid); box-shadow: 0 0 0 4px var(--green-glow); background: var(--bg-card); }
+.checkbox-group { display: flex; align-items: flex-start; gap: 12px; margin: 10px 0 24px; font-size: 0.9rem; color: var(--text-mid); line-height: 1.5; }
+.checkbox-group input { margin-top: 4px; min-width: 18px; width: 18px; height: 18px; accent-color: var(--green-deep); flex-shrink: 0; }
+.btn-submit { background: var(--green-deep); color: #fff; padding: 18px; border: none; border-radius: 50px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: var(--transition); width: 100%; font-family: inherit; }
+.btn-submit:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.faq-section { max-width: 800px; margin: 40px auto 80px; padding: 0 5%; }
+.faq-section h2 { font-size: clamp(1.8rem, 5vw, 2.2rem); text-align: center; margin-bottom: 40px; color: var(--text-dark); }
+.faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 16px; padding: 24px; transition: var(--transition); }
+.faq-item:hover { border-color: var(--green-mid); box-shadow: var(--shadow-sm); }
+.faq-item h4 { font-size: 1.1rem; color: var(--green-deep); margin-bottom: 12px; font-family: 'Fraunces', serif; }
+.faq-item p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.6; }
+
+/* --- MODAL FOR CONTACT SUCCESS --- */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: var(--transition); }
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-box { background: var(--bg-card); width: 90%; max-width: 450px; padding: 40px; border-radius: var(--radius); text-align: center; transform: translateY(30px); transition: var(--transition); box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+.modal-overlay.active .modal-box { transform: translateY(0); }
+.modal-icon { width: 64px; height: 64px; background: var(--green-pale); color: var(--green-deep); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.modal-icon svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.modal-title { font-family: 'Fraunces', serif; font-size: 1.8rem; color: var(--text-dark); margin-bottom: 12px; }
+.modal-desc { color: var(--text-mid); line-height: 1.6; margin-bottom: 24px; word-break: break-word; }
+.btn-close { background: var(--bg-main); color: var(--text-dark); border: 1px solid var(--border); padding: 12px 24px; border-radius: 50px; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: inherit; }
+.btn-close:hover { background: var(--border); }
+
+/* --- FOOTER --- */
+footer { background: var(--bg-footer); color: var(--text-footer); padding: 60px 5% 40px; text-align: center; border-top: 1px solid #1a3a25; }
+.footer-logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.footer-logo span { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 1px;}
+.footer-text { font-size: 0.9rem; max-width: 400px; margin: 0 auto 30px; opacity: 0.8; line-height: 1.6; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.85rem; opacity: 0.7; }
+
+/* --- ANIMATIONS (Reveal on Scroll) --- */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media(max-width: 900px) {
+  .hero-inner, .grid-2, .about-grid, .contact-layout { 
+    grid-template-columns: 1fr !important; gap: 40px; 
+  }
+  .form-row { grid-template-columns: 1fr; gap: 24px; }
+  
+  /* Mobile Navigation Menu */
+  .nav-links { 
+    position: absolute; top: 72px; left: 0; right: 0; background: var(--bg-nav); 
+    flex-direction: column; padding: 20px; gap: 16px; border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px); transform: translateY(-150%); transition: var(--transition); 
+    z-index: -1; opacity: 0; pointer-events: none;
+  }
+  .nav-links.open { transform: translateY(0); opacity: 1; z-index: 999; pointer-events: all; box-shadow: var(--shadow-lg); }
+  
+  .mobile-menu-btn { display: block; }
+  .theme-toggle { margin-left: auto; }
+  
+  /* Padding adjustments for mobile */
+  .page-header { padding-top: 120px; padding-bottom: 40px; }
+  .section-inner { padding: 60px 5%; }
+  #home .hero-inner { padding-top: 120px; }
+  
+  .nav-links a.nav-cta { width: 100%; text-align: center; margin-top: 10px; }
+  
+  .form-card { padding: 30px 20px; }
+  .spec-section { padding: 30px 20px; }
+}
+
+@media(max-width: 480px) {
+  /* Extra tweaks for very small phones */
+  .hero-badge { font-size: 0.7rem; padding: 6px 12px; }
+  .stats-bar { padding: 40px 5%; gap: 20px; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home" class="nav-logo nav-link">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    </div>
+    <span class="nav-logo-text">ELECTROLAB</span>
+  </a>
+  
+  <div style="display: flex; align-items: center; gap: 15px;">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#products" class="nav-link">Products</a></li>
+      <li><a href="#specifications" class="nav-link">Specifications</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="#contact" class="nav-link nav-cta">Request a Quote</a></li>
+    </ul>
+    
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+      <!-- Sun Icon (Default) -->
+      <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+    
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT WRAPPER -->
+<main>
+
+  <!-- HOME VIEW -->
+  <section id="home" class="page-view active">
+    <div class="hero-inner">
+      <div class="reveal">
+        <div class="hero-badge">Trusted by Hospitals Worldwide</div>
+        <h1 class="hero-title">Precision in Every <em>Cut.</em><br>Safety in Every Surgery.</h1>
+        <p class="hero-desc">Solid State Electro-Surgical Units engineered in Kolkata with microprocessor control and real-time feedback—built for the demands of modern surgical care.</p>
+        <a href="#products" class="btn-primary nav-link">Explore Our Products →</a>
+      </div>
+      <div class="hero-visual reveal delay-2">
+        <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80" alt="Electrosurgical Unit" loading="lazy">
+      </div>
+    </div>
+
+    <div class="home-about-section">
+      <div class="section-inner grid-2">
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=700&q=80" alt="Medical Manufacturing" style="width:100%; border-radius: var(--radius); box-shadow: var(--shadow-lg);" loading="lazy">
+        </div>
+        <div class="reveal delay-2">
+          <span class="hero-badge" style="background: transparent;">About Electrolab</span>
+          <h2 class="brand-font" style="font-size: clamp(2rem, 5vw, 2.5rem); margin-bottom: 20px;">Innovation in Electro-Surgical Manufacturing</h2>
+          <p style="color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; font-size: 1.1rem;">With over 30 years of expertise in medical device manufacturing, we deliver reliable, error-free solutions for surgical applications. Our units are microprocessor-controlled and feature RF power output with real-time feedback.</p>
+          <ul class="feature-list">
+            <li>Advanced Microprocessor Technology</li>
+            <li>ISO Standard Components</li>
+            <li>Professional After-Sales Support</li>
+          </ul>
+          <br>
+          <a href="#about" class="btn-primary btn-outline nav-link">Learn More About Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS VIEW -->
+  <section id="products" class="page-view">
+    <div class="page-header reveal">
+      <h1 class="page-title">Electrosurgical Units</h1>
+      <p class="page-desc">Precision-engineered models to match the complexity and demands of your surgical facility. Manufactured with ISO standard components.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card reveal delay-1">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=500&q=80" alt="M-300" loading="lazy"></div>
+        <div class="product-body">
+          <h3>Model M-300</h3>
+          <p>Entry-level electrosurgical unit with essential monopolar & bipolar modes for everyday surgical procedures.</p>
+          <div class="specs-preview">
+            <div>Cut Power <span>0 – 300W</span></div>
+            <div>Modes <span>Monopolar + Bipolar</span></div>
+            <div>Weight <span>6.0 kg</span></div>
+          </div>
+          <a href="#specifications" class="btn-primary nav-link" style="justify-content: center; width: 100%;">View Full Specs</a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card reveal delay-2">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=500&q=80" alt="M-600" loading="lazy"></div>
+        <div class="product-body">
+          <h3>Model M-600</h3>
+          <p>Mid-range surgical unit with enhanced capabilities, advanced microcontroller, and multiple operational modes.</p>
+          <div class="specs-preview">
+            <div>Cut Power <span>0 – 150W</span></div>
+            <div>Modes <span>Monopolar + Bipolar</span></div>
+            <div>Weight <span>7.5 kg</span></div>
+          </div>
+          <a href="#specifications" class="btn-primary nav-link" style="justify-content: center; width: 100%;">View Full Specs</a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card reveal delay-3">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=500&q=80" alt="M-1000" loading="lazy"></div>
+        <div class="product-body">
+          <h3>Model M-1000</h3>
+          <p>Professional-grade advanced surgical unit with dual microcontroller and 9 fully programmable modes.</p>
+          <div class="specs-preview">
+            <div>Cut Power <span>0 – 150W</span></div>
+            <div>Modes <span>9 Programmable</span></div>
+            <div>Weight <span>7.5 kg</span></div>
+          </div>
+          <a href="#specifications" class="btn-primary nav-link" style="justify-content: center; width: 100%;">View Full Specs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIFICATIONS VIEW -->
+  <section id="specifications" class="page-view">
+    <div class="page-header reveal">
+      <h1 class="page-title">Technical Specifications</h1>
+      <p class="page-desc">Comprehensive engineering details and performance metrics for all ELECTROLAB surgical units.</p>
+    </div>
+
+    <div class="spec-wrapper">
+      <div class="spec-section reveal delay-1">
+        <h2>Model M-300</h2>
+        <h3>Monopolar Mode (at 300Ω load)</h3>
+        <div class="table-responsive">
+          <table>
+            <tr><th>Cut Power</th><td>0 to 300 Watts ± 15%, 400 KHz ± 1% (Crest Factor: 1.9)</td></tr>
+            <tr><th>Blend Power</th><td>0 to 200 Watts ± 15%, 55% duty cycle (Crest Factor: 3.8)</td></tr>
+            <tr><th>Desiccate Coagulation</th><td>0 to 150 Watts ± 15%, 10 µs interval (Crest Factor: 4.6)</td></tr>
+            <tr><th>Fulgurated Coagulation</th><td>0 to 120 Watts ± 15%, 20 µs interval (Crest Factor: 6.3)</td></tr>
+            <tr><th>Spray Coagulation</th><td>0 to 100 Watts ± 15%, 30 µs interval (Crest Factor: 7.5)</td></tr>
+          </table>
+        </div>
+        <h3>Bipolar Mode (at 100Ω load)</h3>
+        <div class="table-responsive">
+          <table>
+            <tr><th>Bipolar Coagulation</th><td>0 to 60 Watts ± 15%, 400 KHz (Crest Factor: 2.0)</td></tr>
+            <tr><th>Bipolar Cut</th><td>0 to 120 Watts ± 15%, 400 KHz (Crest Factor: 2.0)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="spec-section reveal delay-2">
+        <h2>Model M-600 & M-1000</h2>
+        <h3>Monopolar Mode (at 300Ω load)</h3>
+        <div class="table-responsive">
+          <table>
+            <tr><th>Cut Power</th><td>0 to 150 Watts ± 15%, 400 KHz ± 1% (Crest Factor: 1.9)</td></tr>
+            <tr><th>Blend Power</th><td>0 to 150 Watts ± 15%, burst sine wave (Crest Factor: 3.2)</td></tr>
+            <tr><th>Coagulation Power</th><td>0 to 150 Watts ± 15%, damped sine wave</td></tr>
+          </table>
+        </div>
+        <h3>Bipolar Mode (at 100Ω load)</h3>
+        <div class="table-responsive">
+          <table>
+            <tr><th>Bipolar Coagulation</th><td>0 to 60 Watts ± 15%, 400 KHz (Crest Factor: 2.0)</td></tr>
+            <tr><th>Bipolar Cut</th><td>0 to 120 Watts ± 15%, 400 KHz (Crest Factor: 2.0)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="spec-section reveal delay-3">
+        <h2>General & Safety Certifications</h2>
+        <div class="table-responsive">
+          <table>
+            <tr><th>Quality Standards</th><td>Manufactured using ISO standard components. Meets international safety requirements.</td></tr>
+            <tr><th>Safety Features</th><td>Patient plate monitoring, automatic power regulation, self-diagnostic alarm, over-temperature protection.</td></tr>
+            <tr><th>Electrical Isolation</th><td>Complete electrical isolation from mains. Low RF leakage current.</td></tr>
+            <tr><th>Input Voltage</th><td>200 - 240 Volts A.C, 50 Hz (Max 600 Watts consumption)</td></tr>
+            <tr><th>Warranty</th><td>One year from date of purchase with comprehensive after-sales support.</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT VIEW -->
+  <section id="about" class="page-view">
+    <div class="page-header reveal">
+      <h1 class="page-title">Our Legacy</h1>
+      <p class="page-desc">Decades of precision engineering for the medical sector.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>Engineering Trust in Surgery</h2>
+        <p>ELECTROLAB is a leading manufacturer of innovative Solid State Electro-Surgical Units designed with cutting-edge technology and state-of-the-art manufacturing processes. We utilize only the best quality, industry-standard ISO components to ensure total reliability in the operating room.</p>
+        <p>Located in Kolkata, India, our mission for over 30 years has been to deliver reliable, error-free solutions for complex surgical applications. Our products feature advanced microprocessor control, offering RF power output with real-time feedback for ultimate surgical safety and precision.</p>
+      </div>
+      <div class="about-image reveal delay-2">
+        <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80" alt="Electrolab Manufacturing" loading="lazy">
+      </div>
+    </div>
+
+    <div class="stats-bar reveal">
+      <div class="stat"><h3>30+</h3><p>Years Experience</p></div>
+      <div class="stat"><h3>ISO</h3><p>Standard Components</p></div>
+      <div class="stat"><h3>100%</h3><p>Mains Isolation</p></div>
+      <div class="stat"><h3>1 Yr</h3><p>Comprehensive Warranty</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT VIEW -->
+  <section id="contact" class="page-view">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <h2 class="brand-font">Get in Touch</h2>
+        <p>Our expert team is available to assist with detailed specifications, pricing, and clinical applications. Reach out today for a prompt response.</p>
+        
+        <div class="info-block">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+          <div class="info-content">
+            <h4>Headquarters</h4>
+            <p>64/11F, Suren Sarkar Road<br>Kolkata - 700010, India</p>
+          </div>
+        </div>
+        
+        <div class="info-block">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+          <div class="info-content">
+            <h4>Phone & Fax</h4>
+            <p>Tel: +91 (033) 2371 0617<br>Mob: +91 98311 36590</p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+          <div class="info-content">
+            <h4>Email</h4>
+            <p>electrolabkolkata@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal delay-2">
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" name="name" required placeholder="Dr. John Doe">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" required placeholder="john@hospital.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" required placeholder="+91...">
+            </div>
+            <div class="form-group">
+              <label>Organization / Hospital</label>
+              <input type="text" name="organization" required placeholder="City General Hospital">
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Subject</label>
+            <input type="text" name="subject" required placeholder="E.g., Quote for M-1000">
+          </div>
+          <div class="form-group full">
+            <label>Message</label>
+            <textarea name="message" rows="4" required placeholder="How can we help you?"></textarea>
+          </div>
+          
+          <div class="checkbox-group">
+            <input type="checkbox" name="privacy" id="privacy" required>
+            <label for="privacy" style="font-weight: 400; cursor: pointer;">I agree to the terms and conditions and consent to my submitted data being collected and stored for communication purposes.</label>
+          </div>
+
+          <button type="submit" class="btn-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="faq-section reveal delay-1">
+      <h2>Frequently Asked Questions</h2>
+      
+      <div class="faq-item">
+        <h4>What is the warranty period?</h4>
+        <p>All ELECTROLAB products come with a one-year warranty from the date of purchase, covering manufacturing defects and performance issues.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do you provide installation support?</h4>
+        <p>Yes, we provide comprehensive installation, training, and after-sales support for all our products. Contact our team for details.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I get a demo or trial?</h4>
+        <p>Yes, we can arrange product demonstrations at your facility. Please contact our sales team via the form above to schedule a demo.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do you export internationally?</h4>
+        <p>Yes, ELECTROLAB supplies medical institutions worldwide. We handle all necessary export documentation and logistics.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    </div>
+    <span>ELECTROLAB</span>
+  </div>
+  <p class="footer-text">Precision engineering and robust medical manufacturing from Kolkata, India to the world.</p>
+  <div class="footer-bottom">
+    <p>&copy; 2026 ELECTROLAB Kolkata. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    </div>
+    <h3 class="modal-title">Message Sent!</h3>
+    <p class="modal-desc">Thank you for reaching out to Electrolab. We have received your inquiry and a confirmation has been sent to <strong id="modalEmail" style="color: var(--green-deep);">your email</strong>. Our team will contact you shortly.</p>
+    <button class="btn-close" onclick="closeModal()">Close Window</button>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+  // --- SINGLE PAGE APP ROUTING ---
+  const views = document.querySelectorAll('.page-view');
+  const navLinks = document.querySelectorAll('.nav-link');
+  
+  function navigateTo(hash) {
+    const targetId = hash.replace('#', '') || 'home';
+    
+    // Hide all views, show target
+    views.forEach(view => {
+      view.classList.remove('active');
+      if(view.id === targetId) {
+        view.classList.add('active');
+      }
+    });
+
+    // Update active nav link
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      // match exactly or highlight "Contact" if cta is clicked
+      if(link.getAttribute('href') === `#${targetId}`) {
+        link.classList.add('active');
+      }
+    });
+
+    // Close mobile menu on navigate
+    document.getElementById('navLinks').classList.remove('open');
+    
+    // Scroll to top
+    window.scrollTo(0, 0);
+
+    // Re-trigger animations for the new view
+    setTimeout(() => {
+       observeElements();
+    }, 100);
+  }
+
+  // Listen for hash changes (back/forward browser buttons)
+  window.addEventListener('hashchange', () => {
+    navigateTo(window.location.hash);
+  });
+
+  // Handle initial load
+  window.addEventListener('load', () => {
+    if(window.location.hash) {
+      navigateTo(window.location.hash);
+    } else {
+      navigateTo('#home');
+    }
+  });
+
+  // --- SCROLL ANIMATIONS ---
+  function observeElements() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      // reset for replay on view change
+      el.classList.remove('active'); 
+      observer.observe(el);
+    });
+  }
+
+  // --- DARK MODE TOGGLE ---
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  
+  const sunIcon = `<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const moonIcon = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    themeIcon.innerHTML = newTheme === 'dark' ? moonIcon : sunIcon;
+  });
+
+  // --- MOBILE MENU ---
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  mobileMenuBtn.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // --- CONTACT FORM HANDLING ---
+  const contactForm = document.getElementById('contactForm');
+  const modal = document.getElementById('successModal');
+  const modalEmail = document.getElementById('modalEmail');
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault(); // Stop standard form submission
+    
+    // Grab the email safely
+    const formData = new FormData(contactForm);
+    const userEmail = formData.get('email');
+    
+    // Update Modal text and show
+    modalEmail.textContent = userEmail;
+    modal.classList.add('active');
+    
+    // Reset Form
+    contactForm.reset();
+  });
+
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+
+</script>
+</body>
+</html>
